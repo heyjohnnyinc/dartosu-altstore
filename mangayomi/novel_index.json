@@ -1,0 +1,25 @@
+[
+  {
+    "name": "NovelArchive",
+    "lang": "en",
+    "id": 860313571,
+    "baseUrl": "https://novelarchive.st",
+    "apiUrl": "",
+    "iconUrl": "https://raw.githubusercontent.com/heyjohnnyinc/dartosu-altstore/main/mangayomi/icon/novelarchive.png",
+    "typeSource": "single",
+    "itemType": 2,
+    "isNsfw": false,
+    "version": "1.0.0",
+    "dateFormat": "",
+    "dateFormatLocale": "",
+    "pkgPath": "novel/src/en/novelarchive.js",
+    "hasCloudflare": true,
+    "sourceCodeUrl": "https://raw.githubusercontent.com/heyjohnnyinc/dartosu-altstore/main/mangayomi/javascript/novel/src/en/novelarchive.js",
+    "isManga": false,
+    "isFullData": false,
+    "appMinVerReq": "0.5.0",
+    "sourceCodeLanguage": 1,
+    "additionalParams": "",
+    "notes": "Cloudflare: if a check appears, open the source in WebView, tick the box, go back and retry."
+  }
+]
