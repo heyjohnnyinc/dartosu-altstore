@@ -1,0 +1,40 @@
+{
+  "name": "Dartotsu (unofficial source)",
+  "identifier": "io.github.dartotsu.altstore.unofficial",
+  "subtitle": "Anime, manga and light novels with extensions",
+  "description": "Unofficial source that tracks the official IPA from github.com/aayush2622/Dartotsu.",
+  "iconURL": "https://raw.githubusercontent.com/aayush2622/Dartotsu/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+  "website": "https://github.com/aayush2622/Dartotsu",
+  "tintColor": "#00BFD8",
+  "featuredApps": [
+    "ani.aayush262.dartotsu"
+  ],
+  "apps": [
+    {
+      "name": "Dartotsu",
+      "bundleIdentifier": "ani.aayush262.dartotsu",
+      "developerName": "aayush2622",
+      "subtitle": "Anime, manga and light novel reader",
+      "localizedDescription": "Open source app for anime, manga and light novels. Uses Mangayomi, Sora, Tsundoku, LNReader and Aniyomi extensions.",
+      "iconURL": "https://raw.githubusercontent.com/aayush2622/Dartotsu/main/ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "tintColor": "#00BFD8",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.2.2",
+          "date": "2026-11-24T18:50:00Z",
+          "localizedDescription": "Release notes: https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2",
+          "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.2/Dartotsu-iOS-v1.2.2.ipa",
+          "size": 88947089,
+          "minOSVersion": "15.0",
+          "sha256": "2d6f059a15048b97ea51157aa42c970f799a56bb9e51596230de108a8c0280b8"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
