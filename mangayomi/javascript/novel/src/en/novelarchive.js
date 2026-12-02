@@ -8,7 +8,7 @@ const mangayomiSources = [{
     "itemType": 2,
     "isNsfw": false,
     "hasCloudflare": true,
-    "version": "1.0.0",
+    "version": "1.0.1",
     "dateFormat": "",
     "dateFormatLocale": "",
     "pkgPath": "novel/src/en/novelarchive.js",
@@ -48,6 +48,7 @@ class DefaultExtension extends MProvider {
         this.client = new Client();
         this.searchSeen = {};
         this.searchKey = "";
+        this.useWebView = false;
     }
 
     // ---------- settings ----------
@@ -91,15 +92,98 @@ class DefaultExtension extends MProvider {
             /Just a moment|cf-browser-verification|challenge-platform|Performing security verification|cf_chl_/i.test(body);
     }
 
-    async api(path) {
-        const url = this.getBaseUrl() + path;
-        const res = await this.client.get(url, {
+    // A request the site's protection refused: Cloudflare challenge or block,
+    // a bare 403/503, or a web page where JSON was expected.
+    isBlocked(res) {
+        if (!res) return true;
+        if (this.isCloudflare(res)) return true;
+        if (res.statusCode === 401 || res.statusCode === 403 || res.statusCode === 503) return true;
+        if (res.statusCode >= 200 && res.statusCode < 300 &&
+            /^\s*(<!doctype|<html)/i.test(String(res.body || "").slice(0, 200))) return true;
+        return false;
+    }
+
+    // Direct request through the app's HTTP client.
+    async directGet(url) {
+        return await this.client.get(url, {
             "Accept": "application/json, text/plain, */*",
             "Referer": this.getBaseUrl() + "/"
         });
+    }
 
-        if (this.isCloudflare(res)) {
-            throw new Error("Cloudflare check: open NovelArchive in WebView (globe icon), tick \"Verify you are human\", wait for the site to load, go back and retry.");
+    // The same request made from inside a hidden WebView: a real browser with
+    // the same cookies as the WebView you open from the app. Used when the
+    // site refuses the app's own client (it answers it with a 403).
+    async webViewGet(url) {
+        if (typeof evaluateJavascriptViaWebview !== "function") return null;
+        const script =
+            "(function(){" +
+            // On a challenge page, do nothing: it reloads itself once passed
+            // and the script runs again on the real page.
+            "var t=(document.title||'')+' '+((document.body&&document.body.innerText)||'').slice(0,400);" +
+            "if(/Just a moment|Performing security verification|Verify you are human|Checking your browser/i.test(t)){return;}" +
+            "if(window.__naStarted){return;}window.__naStarted=true;" +
+            "function send(s,b){try{window.flutter_inappwebview.callHandler('setResponse',JSON.stringify({s:s,b:b}));}catch(e){}}" +
+            "fetch(" + JSON.stringify(url) + ",{credentials:'include',headers:{'Accept':'application/json, text/plain, */*'}})" +
+            ".then(function(r){return r.text().then(function(t){send(r.status,t);});})" +
+            ".catch(function(e){send(0,String(e));});" +
+            "})();";
+        let raw = "";
+        try {
+            raw = await evaluateJavascriptViaWebview(
+                this.getBaseUrl() + "/robots.txt",
+                { "Referer": this.getBaseUrl() + "/" },
+                [script],
+                25
+            );
+        } catch (e) {
+            return null;
+        }
+        if (!raw) return null;
+        try {
+            const r = JSON.parse(raw);
+            return { statusCode: r.s, body: r.b, headers: {} };
+        } catch (e) {
+            return null;
+        }
+    }
+
+    async api(path) {
+        const url = this.getBaseUrl() + path;
+        let res = null;
+        let via = "app";
+
+        if (!this.useWebView) {
+            res = await this.directGet(url);
+            if (this.isBlocked(res)) {
+                const wv = await this.webViewGet(url);
+                if (wv && !this.isBlocked(wv)) {
+                    this.useWebView = true; // skip the doomed direct try from now on
+                    res = wv;
+                    via = "webview";
+                }
+            }
+        } else {
+            res = await this.webViewGet(url);
+            via = "webview";
+            if (!res || this.isBlocked(res)) {
+                const direct = await this.directGet(url);
+                if (!this.isBlocked(direct)) {
+                    this.useWebView = false;
+                    res = direct;
+                    via = "app";
+                } else if (!res) {
+                    res = direct;
+                    via = "app";
+                }
+            }
+        }
+
+        if (this.isBlocked(res)) {
+            const snippet = String((res && res.body) || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+            throw new Error("NovelArchive blocked the request (HTTP " + (res ? res.statusCode : "?") + ", " + via + "). " +
+                "Open NovelArchive in WebView, tick \"Verify you are human\" if it asks, wait for the site to load, go back and retry." +
+                (snippet ? " Site said: " + snippet : ""));
         }
         if (res.statusCode === 429) {
             throw new Error("NovelArchive is rate limiting requests. Wait a few seconds and retry.");
@@ -110,16 +194,13 @@ class DefaultExtension extends MProvider {
             throw err;
         }
         if (res.statusCode < 200 || res.statusCode >= 300) {
-            throw new Error("NovelArchive answered HTTP " + res.statusCode + " for " + path);
+            throw new Error("NovelArchive answered HTTP " + res.statusCode + " for " + path + " (" + via + ")");
         }
 
         try {
             return JSON.parse(res.body);
         } catch (e) {
-            if (/<html|<!doctype/i.test(String(res.body).slice(0, 200))) {
-                throw new Error("NovelArchive returned a web page instead of data. Open the source in WebView once, then retry.");
-            }
-            throw new Error("NovelArchive returned data that could not be read.");
+            throw new Error("NovelArchive returned data that could not be read (" + via + ").");
         }
     }
 
