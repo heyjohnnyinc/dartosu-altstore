@@ -22,12 +22,48 @@
       "versions": [
         {
           "version": "1.2.2",
-          "date": "2026-11-24T18:50:00Z",
+          "date": "2026-11-24T18:50:07Z",
           "localizedDescription": "Release notes: https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.2",
           "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.2/Dartotsu-iOS-v1.2.2.ipa",
           "size": 88947089,
           "minOSVersion": "15.0",
           "sha256": "2d6f059a15048b97ea51157aa42c970f799a56bb9e51596230de108a8c0280b8"
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-11-10T09:17:52Z",
+          "localizedDescription": "Release notes: https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.1",
+          "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.1/Dartotsu-iOS-v1.2.1.ipa",
+          "size": 86846398,
+          "minOSVersion": "15.0",
+          "sha256": "c88a458e0620f2bd41b5013061ed4db866e6dcfc1be6da94e81e5d5425b9cf22"
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-10-31T20:23:41Z",
+          "localizedDescription": "Release notes: https://github.com/aayush2622/Dartotsu/releases/tag/v1.2.0",
+          "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.2.0/Dartotsu-iOS-v1.2.0.ipa",
+          "size": 86452665,
+          "minOSVersion": "15.0",
+          "sha256": "687598ee042723484966d747b649b8a1078bce73b713ec3da703f969140a5149"
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-10-23T15:49:05Z",
+          "localizedDescription": "Release notes: https://github.com/aayush2622/Dartotsu/releases/tag/v1.1.1",
+          "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.1.1/Dartotsu-iOS-v1.1.1.ipa",
+          "size": 82544015,
+          "minOSVersion": "15.0",
+          "sha256": "55fd6676e167f04178510ea315f007c927aec7cfbaca90494a253b4f44a93668"
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-10-20T18:18:09Z",
+          "localizedDescription": "Release notes: https://github.com/aayush2622/Dartotsu/releases/tag/v1.1.0",
+          "downloadURL": "https://github.com/aayush2622/Dartotsu/releases/download/v1.1.0/Dartotsu-iOS-v1.1.0.ipa",
+          "size": 80765011,
+          "minOSVersion": "15.0",
+          "sha256": "6b0bddbd55ce94bce937dfba164ea35b16cbb69bb09aafc8f8a0bafb5630ac1e"
         }
       ],
       "appPermissions": {
